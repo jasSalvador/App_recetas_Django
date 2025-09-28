@@ -1,0 +1,31 @@
+{% extends 'base.html' %} 
+
+{% block title %}Contacto{% endblock %}
+
+{% block content %}
+
+<div class="container pt-3 pb-5">
+    <h1 class="py-2">Contáctanos</h1>
+
+
+    {% if messages %}
+    <div class="alert alert-warning">
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <div class="d-flex justify-content-center mx-auto">
+        <form method="POST" action="{% url 'contacto' %}" class="mt-5 border border-2 border-muted bg-light w-75 p-5">
+            {% csrf_token %}
+            <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Ingresa tu nombre">
+            <input type="text" name="email" id="email" class="form-control mt-2" placeholder="Ingresa tu email">
+            <textarea name="mensaje" id="mensaje" class="w-100 mt-2 px-2" placeholder="En que te ayudamos?"></textarea>
+            <button class="btn btn-app w-100 mt-3">Enviar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

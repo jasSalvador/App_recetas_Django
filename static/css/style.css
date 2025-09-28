@@ -1,0 +1,52 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.navbar {
+    background-color: #ddedea;
+}
+
+.app-fondo, form {
+    background-image: url('../img/fondo.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.btn-app {
+    background-color: #fd6a9b;
+}
+
+.btn-app:hover {
+    background-color: #e04e7f;
+}
+
+.img-receta, form {
+    box-shadow: 8px 8px 5px 0px rgba(0,0,0,0.44);
+    -webkit-box-shadow: 8px 8px 5px 0px rgba(0,0,0,0.44);
+    -moz-box-shadow: 8px 8px 5px 0px rgba(0,0,0,0.44);
+}
+
+.btn-lista, .bg-detalles {
+    background-color: #f3d6d9;
+}
+
+.btn-lista:hover {
+    background-color: #ddedea;
+}
+
+
+/*media querys*/
+@media (max-width: 768px) {
+    .img-receta {
+        width: 100% !important;
+    }
+}

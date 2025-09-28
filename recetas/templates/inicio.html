@@ -1,0 +1,71 @@
+<!--hereda del archivo base.html-->
+{% extends 'base.html' %} 
+{% load static %}
+
+<!-- titulo: inicio -->
+{% block title %}Inicio - App Recetas{% endblock %}
+
+{% block body_class %}app-fondo{% endblock %}
+
+{% block content %}
+<div class="container pt-5">
+    <div class="jumbotron jumbotron-fluid text-center mt-3 mb-5 mx-auto">
+        <div class="container">
+            <h1 class="display-4 fw-bolder">Bienvenidos a mi App de Recetas 🍰</h1>
+            <h4 class="">Explora y cocina tus platos favoritos!</h4>
+        </div>
+    </div>
+</div>
+
+<!-- lista de recetas -->
+<div class="my-5 container px-3">
+    <h4 class="py-5">Últimas recetas agregadas 📌</h4>
+    <div class="row">
+        {% for receta in recetas|slice:"3" %}
+        <div class="col-md-4 mb-5">
+            <div class="card">
+                <div class="card-body d-flex justify-content-md-center justify-content-start mx-md-auto me-auto">
+                    <div class="text-start px-2">
+                        <h5 class="card-title">{{ receta.nombre }}</h5>
+                        <p class="card-text">{{ receta.ingredientes|truncatechars:43 }}</p>
+                        <a href="{% url 'detalle_receta' receta.pk %}" class="btn btn-app">Ver receta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No hay recetas disponibles.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- btn mostrar todas las recetas -->
+<div class="text-center mx-auto mb-5 box" id="btnMostrar">
+    <button class="btn btn-lista p-3 fw-bold fs-5" 
+        onclick="document.getElementById('todasRecetas').style.display='block';
+        document.getElementById('btnMostrar').style.display='none';
+        ">
+        Ver listado completo de recetas!
+    </button>
+</div>
+
+<!-- mostrando todas -->
+<div id="todasRecetas" style="display: none;">
+    <div class="row">
+        {% for receta in recetas|slice:"3:" %}
+        <!-- tarjeta -->
+        <div class="col-md-4 mb-5">
+            <div class="card">
+                <div class="card-body d-flex justify-content-md-center justify-content-start mx-md-auto me-auto">
+                    <div class="text-start px-2">
+                        <h5 class="card-title">{{ receta.nombre }}</h5>
+                        <p class="card-text">{{ receta.ingredientes|truncatechars:43 }}</p>
+                        <a href="{% url 'detalle_receta' receta.pk %}" class="btn btn-app">Ver receta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
